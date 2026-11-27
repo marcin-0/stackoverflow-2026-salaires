@@ -23,7 +23,7 @@ st.write(
 colonne1, colonne2, colonne3 = st.columns(3)
 colonne1.metric("Répondants", resume["repondants"])
 colonne2.metric("Rémunération médiane", commun.euros(resume["mediane"]))
-colonne3.metric("Moitié centrale des répondants", f"{commun.euros(resume['bas'])} à {commun.euros(resume['haut'])}")
+colonne3.metric("Moitié centrale", f"{resume['bas']:,.0f} à {resume['haut']:,.0f} €".replace(",", " "))
 
 fig, ax = plt.subplots(figsize=(10, 4))
 ax.bar(par_tranche["tranche"], par_tranche["mediane"], color=interface.COULEUR)
