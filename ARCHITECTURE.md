@@ -45,3 +45,43 @@ L'analyse est séparée de l'interface : les fichiers de `src/` n'importent jama
 | Axe entreprises | `pages/3_Entreprises.py`, `src/entreprises.py` | `salaires_par_taille(population)` |
 | Axe télétravail | `pages/4_Télétravail.py`, `src/teletravail.py` | `salaires_par_mode(population)`, `phrase_ecart(table)` |
 | Axe dispersion | `pages/5_Dispersion.py`, `src/dispersion.py` | `quartiles(population)`, `classes_salaires(population)` |
+
+## La circulation des données
+
+```
+data/survey_results_public.csv          30 903 réponses, 212 colonnes
+        │
+        │  charger_reponses()            garde les 8 colonnes utiles
+        ▼
+toutes les réponses (8 colonnes)
+        │
+        │  selectionner_population()     salariés en France, euros, 15 000 à 250 000 €, hors étudiants
+        │                                renomme les colonnes en français et ajoute les regroupements
+        ▼
+population : 453 répondants              colonnes salaire, experience, famille, taille_entreprise, mode_travail
+        │
+        │  obtenir_population()          mise en cache (@st.cache_data)
+        ▼
+        ├──► app.py                      resumer_salaires(), mediane_par_tranche()
+        │
+        └──► pages/                      choisir_profil() puis filtrer_profil()
+                  │
+                  │  fonction de l'axe   par exemple mediane_par_famille()
+                  ▼
+             graphique matplotlib + afficher_population(nombre de répondants après filtrage)
+```
+
+Les regroupements (familles de métiers, tailles d'entreprise, modes de travail, tranches d'expérience) sont définis une seule fois, dans `src/donnees.py` et `src/commun.py`, comme décrit dans `CADRAGE.md`.
+
+## Ce qui est mis en cache
+
+`obtenir_population()` est décorée par `@st.cache_data`. Le fichier de 120 Mo est lu et la population calculée une seule fois ; toutes les pages et tous les changements de filtre réutilisent ce résultat. Les calculs des axes portent sur 453 lignes, ils sont assez rapides pour ne pas être mis en cache.
+
+## Ce qui est gardé dans les données de session
+
+| Clé de `st.session_state` | Contenu | Rôle |
+| --- | --- | --- |
+| `familles_choisies` | liste des familles de métiers choisies (vide = toutes) | garder le filtre métier d'une page à l'autre |
+| `experience_choisie` | plage d'années d'expérience, par exemple `(0, 42)` | garder le filtre d'expérience d'une page à l'autre |
+
+`choisir_profil()` affiche les filtres dans la barre latérale avec les valeurs gardées, puis enregistre les nouveaux choix dans `st.session_state`. La DRH peut donc choisir un profil sur une page et le retrouver sur les autres.
