@@ -73,7 +73,7 @@ Une page est terminée quand un camarade peut changer un filtre, lire le graphiq
 
 ## Maquette
 
-**Tableau de bord principal** (`app.py`)
+**Tableau de bord principal** (`Tableau_de_bord.py`)
 
 ```
 +---------------------+--------------------------------------------------------------+

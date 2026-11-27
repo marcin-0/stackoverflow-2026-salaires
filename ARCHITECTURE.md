@@ -4,7 +4,7 @@
 
 ```
 stackoverflow-2026-salaires/
-├── app.py                  tableau de bord principal (page d'accueil)
+├── Tableau_de_bord.py      tableau de bord principal (page d'accueil)
 ├── pages/
 │   ├── 1_Métiers.py        axe métiers       (Marcin 1)
 │   ├── 2_Expérience.py     axe expérience    (Marcin 2)
@@ -25,7 +25,7 @@ stackoverflow-2026-salaires/
 └── data/                   les données, jamais versionnées
 ```
 
-L'analyse est séparée de l'interface : les fichiers de `src/` n'importent jamais Streamlit. Ils reçoivent un tableau pandas et renvoient un tableau ou un nombre, ce qui permet de les tester dans un notebook. Les fichiers `app.py`, `interface.py` et `pages/` ne font que choisir les filtres, appeler `src/` et dessiner.
+L'analyse est séparée de l'interface : les fichiers de `src/` n'importent jamais Streamlit. Ils reçoivent un tableau pandas et renvoient un tableau ou un nombre, ce qui permet de les tester dans un notebook. Les fichiers `Tableau_de_bord.py`, `interface.py` et `pages/` ne font que choisir les filtres, appeler `src/` et dessiner.
 
 ## Les fonctionnalités
 
@@ -35,16 +35,18 @@ L'analyse est séparée de l'interface : les fichiers de `src/` n'importent jama
 | Charger les réponses utiles (et les télécharger si `data/` est vide) | `src/donnees.py` | `charger_reponses()` |
 | Définir la population et regrouper les réponses | `src/donnees.py` | `selectionner_population(reponses)` |
 | Filtrer selon le profil choisi | `src/commun.py` | `filtrer_profil(population, familles, experience)` |
-| Résumer les rémunérations d'un groupe | `src/commun.py` | `resumer_salaires(population)`, `mediane_par_tranche(population)` |
+| Résumer les rémunérations | `src/commun.py` | `resumer_salaires(population)`, `resumer_par_groupe(population, colonne, ordre)` |
+| Découper l'expérience en tranches | `src/commun.py` | `ajouter_tranche(population)` |
 | Écrire la population sous chaque figure | `src/commun.py`, `interface.py` | `texte_population(nombre)`, `afficher_population(nombre)` |
 | Charger une seule fois la population | `interface.py` | `obtenir_population()` |
 | Choisir et garder les filtres | `interface.py` | `choisir_profil()` |
-| Tableau de bord principal | `app.py` | `resumer_salaires`, `mediane_par_tranche` |
+| Prévenir quand aucun groupe n'a assez de répondants | `interface.py` | `avertir_trop_peu()` |
+| Tableau de bord principal | `Tableau_de_bord.py` | `resumer_salaires`, `resumer_par_groupe`, `ajouter_tranche` |
 | Axe métiers | `pages/1_Métiers.py`, `src/metiers.py` | `mediane_par_famille(population)` |
-| Axe expérience | `pages/2_Expérience.py`, `src/experience.py` | `salaires_par_tranche(population)` |
+| Axe expérience | `pages/2_Expérience.py`, `src/experience.py` | `salaires_par_tranche(population)`, `phrase_progression(table)` |
 | Axe entreprises | `pages/3_Entreprises.py`, `src/entreprises.py` | `salaires_par_taille(population)` |
 | Axe télétravail | `pages/4_Télétravail.py`, `src/teletravail.py` | `salaires_par_mode(population)`, `phrase_ecart(table)` |
-| Axe dispersion | `pages/5_Dispersion.py`, `src/dispersion.py` | `quartiles(population)`, `classes_salaires(population)` |
+| Axe dispersion | `pages/5_Dispersion.py`, `src/dispersion.py` | `quartiles(population)` |
 
 ## La circulation des données
 
@@ -62,7 +64,7 @@ population : 453 répondants              colonnes salaire, experience, famille,
         │
         │  obtenir_population()          mise en cache (@st.cache_data)
         ▼
-        ├──► app.py                      resumer_salaires(), mediane_par_tranche()
+        ├──► Tableau_de_bord.py          resumer_salaires(), resumer_par_groupe(), ajouter_tranche()
         │
         └──► pages/                      choisir_profil() puis filtrer_profil()
                   │
