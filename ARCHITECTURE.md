@@ -21,7 +21,7 @@ stackoverflow-2026-salaires/
 │   ├── teletravail.py      calculs de l'axe télétravail
 │   └── dispersion.py       calculs de l'axe dispersion
 ├── get_data.py             télécharge les données dans data/
-├── notebooks/              explorations partagées
+├── notebooks/              explorations : 01 à 03 en commun, 04 à 08 une par axe
 └── data/                   les données, jamais versionnées
 ```
 
@@ -40,7 +40,7 @@ L'analyse est séparée de l'interface : les fichiers de `src/` n'importent jama
 | Écrire un montant en euros | `src/commun.py` | `euros(valeur)` |
 | Écrire la population sous chaque figure | `src/commun.py`, `interface.py` | `texte_population(nombre)`, `afficher_population(nombre)` |
 | Charger une seule fois la population | `interface.py` | `obtenir_population()` |
-| Choisir et garder les filtres | `interface.py` | `choisir_profil()` |
+| Choisir et garder les filtres | `interface.py` | `choisir_profil()`, `garder_familles()`, `garder_experience()` |
 | Prévenir quand aucun groupe n'a assez de répondants | `interface.py` | `avertir_trop_peu()` |
 | Tableau de bord principal | `Tableau_de_bord.py` | `resumer_salaires`, `resumer_par_groupe`, `ajouter_tranche` |
 | Axe métiers | `pages/1_Métiers.py`, `src/metiers.py` | `mediane_par_famille(population)` |
@@ -87,4 +87,4 @@ Les regroupements (familles de métiers, tailles d'entreprise, modes de travail,
 | `familles_choisies` | liste des familles de métiers choisies (vide = toutes) | garder le filtre métier d'une page à l'autre |
 | `experience_choisie` | plage d'années d'expérience, par exemple `(0, 42)` | garder le filtre d'expérience d'une page à l'autre |
 
-`choisir_profil()` affiche les filtres dans la barre latérale avec les valeurs gardées, puis enregistre les nouveaux choix dans `st.session_state`. La DRH peut donc choisir un profil sur une page et le retrouver sur les autres.
+`choisir_profil()` affiche les filtres dans la barre latérale avec les valeurs gardées. Quand un filtre change, `garder_familles()` ou `garder_experience()` enregistre le nouveau choix dans `st.session_state`. La DRH peut donc choisir un profil sur une page et le retrouver sur les autres.

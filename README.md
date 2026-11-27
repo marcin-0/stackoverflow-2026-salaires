@@ -25,5 +25,5 @@ Si `data/` est vide au lancement, l'application télécharge elle-même les donn
 | `CADRAGE.md` | Le commanditaire, le message, les cinq axes et la maquette |
 | `ARCHITECTURE.md` | Les fichiers, les fonctions, la circulation des données, le cache et les données de session |
 | `get_data.py` | Télécharge les réponses et les questions de l'enquête 2026 depuis l'archive officielle de Stack Overflow |
-| `notebooks/` | Les explorations partagées du groupe |
+| `notebooks/` | Les explorations : 01 à 03 en commun, 04 à 08 une par axe, et les notes partagées |
 | `data/` | Les données, jamais versionnées |
