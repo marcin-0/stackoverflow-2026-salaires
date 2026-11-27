@@ -13,7 +13,7 @@ par_tranche = par_tranche[par_tranche["assez"]]
 debut = par_tranche["mediane"].iloc[0]
 fin = par_tranche["mediane"].iloc[-1]
 
-st.title(f"Avec l'expérience, la rémunération médiane passe de {interface.euros(debut)} à {interface.euros(fin)}")
+st.title(f"Avec l'expérience, la rémunération médiane passe de {commun.euros(debut)} à {commun.euros(fin)}")
 st.write(
     "Pour la DRH d'une ESN qui révise sa grille salariale : parmi les développeurs salariés en France "
     "qui ont répondu à l'enquête Stack Overflow 2026, l'expérience est le repère le plus net. "
@@ -22,13 +22,13 @@ st.write(
 
 colonne1, colonne2, colonne3 = st.columns(3)
 colonne1.metric("Répondants", resume["repondants"])
-colonne2.metric("Rémunération médiane", interface.euros(resume["mediane"]))
-colonne3.metric("Moitié centrale des répondants", f"{interface.euros(resume['bas'])} à {interface.euros(resume['haut'])}")
+colonne2.metric("Rémunération médiane", commun.euros(resume["mediane"]))
+colonne3.metric("Moitié centrale des répondants", f"{commun.euros(resume['bas'])} à {commun.euros(resume['haut'])}")
 
 fig, ax = plt.subplots(figsize=(10, 4))
 ax.bar(par_tranche["tranche"], par_tranche["mediane"], color=interface.COULEUR)
 for x, (mediane, nombre) in enumerate(zip(par_tranche["mediane"], par_tranche["repondants"])):
-    ax.text(x, mediane + 1500, f"{interface.euros(mediane)}\n{nombre} répondants", ha="center", fontsize=9)
+    ax.text(x, mediane + 1500, f"{commun.euros(mediane)}\n{nombre} répondants", ha="center", fontsize=9)
 ax.set_ylim(0, fin * 1.3)
 ax.set_xlabel("Années d'expérience professionnelle")
 ax.set_ylabel("Rémunération médiane (€)")

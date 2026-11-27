@@ -37,6 +37,7 @@ L'analyse est séparée de l'interface : les fichiers de `src/` n'importent jama
 | Filtrer selon le profil choisi | `src/commun.py` | `filtrer_profil(population, familles, experience)` |
 | Résumer les rémunérations | `src/commun.py` | `resumer_salaires(population)`, `resumer_par_groupe(population, colonne, ordre)` |
 | Découper l'expérience en tranches | `src/commun.py` | `ajouter_tranche(population)` |
+| Écrire un montant en euros | `src/commun.py` | `euros(valeur)` |
 | Écrire la population sous chaque figure | `src/commun.py`, `interface.py` | `texte_population(nombre)`, `afficher_population(nombre)` |
 | Charger une seule fois la population | `interface.py` | `obtenir_population()` |
 | Choisir et garder les filtres | `interface.py` | `choisir_profil()` |

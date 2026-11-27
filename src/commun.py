@@ -40,6 +40,10 @@ def resumer_par_groupe(population, colonne, ordre):
     return table.rename_axis(colonne).reset_index()
 
 
+def euros(valeur):
+    return f"{valeur:,.0f} €".replace(",", " ")
+
+
 def texte_population(nombre):
     return (
         f"Salariés en France, enquête Stack Overflow {ANNEE} · {nombre} répondants · "

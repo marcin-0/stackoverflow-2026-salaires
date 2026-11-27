@@ -11,10 +11,6 @@ def obtenir_population():
     return donnees.selectionner_population(donnees.charger_reponses())
 
 
-def euros(valeur):
-    return f"{valeur:,.0f} €".replace(",", " ")
-
-
 def garder_familles():
     st.session_state.familles_choisies = st.session_state.choix_familles
 
