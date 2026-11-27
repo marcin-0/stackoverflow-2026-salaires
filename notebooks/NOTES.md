@@ -53,7 +53,7 @@ Rémunération médiane : 54 000 € ; moitié centrale entre 42 000 et 73 000 �
 ## Règles communes pour l'application
 
 1. La même population partout, définie dans une seule fonction.
-2. Une médiane n'est affichée que si elle repose sur **au moins 30 répondants**.
+2. Une médiane n'est affichée que si elle repose sur **au moins 20 répondants** (seuil abaissé de 30 à 20 au cadrage, voir `CADRAGE.md`).
 3. Chaque figure indique sa population : salariés en France, enquête Stack Overflow 2026, nombre de répondants après filtrage.
 4. On parle toujours « des répondants », jamais « des développeurs français ».
 5. On présente des écarts observés, jamais des causes.
