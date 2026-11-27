@@ -77,18 +77,17 @@ Une page est terminée quand un camarade peut changer un filtre, lire le graphiq
 
 ```
 +---------------------+--------------------------------------------------------------+
-| Menu Streamlit      | Avec l'expérience, la rémunération médiane passe             |
-|                     | de 32 500 € à 75 000 €                                       |
-|  Tableau de bord    |                                                              |
-|  Métiers            | [ Répondants : 453 ] [ Médiane : 54 000 € ] [ Moitié         |
-|  Expérience         |                                    centrale : 42 000 à 73 000 € ] |
-|  Entreprises        |                                                              |
-|  Télétravail        |  Rémunération médiane par tranche d'expérience               |
-|  Dispersion         |  |   ██  ██  ██  ██  ██                                       |
-|                     |  |   0-2 3-5 6-10 11-20 21+                                  |
-|                     |  Salariés en France · enquête Stack Overflow 2026 · n = ...  |
+| Menu Streamlit      | Avec l'expérience, la rémunération médiane passe de          |
+|                     | 32 500 € à 75 000 €                                          |
+|   Tableau de bord   |                                                              |
+|   Métiers           | [ Répondants ]  [ Médiane ]  [ Moitié centrale ]             |
+|   Expérience        |                                                              |
+|   Entreprises       | Rémunération médiane par tranche d'expérience                |
+|   Télétravail       | |  ██    ██    ██    ██    ██                                |
+|   Dispersion        | |  0-2   3-5   6-10  11-20 21+                               |
+|                     | Salariés en France · enquête Stack Overflow 2026 · n = ...   |
 |                     |                                                              |
-|                     |  Les répondants sont des volontaires ...                     |
+|                     | Les répondants sont des volontaires ...                      |
 +---------------------+--------------------------------------------------------------+
 ```
 
