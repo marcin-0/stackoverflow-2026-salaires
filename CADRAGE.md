@@ -70,3 +70,41 @@ Les réponses sont trop éclatées pour être affichées telles quelles. On les 
 ## Quand une page est terminée
 
 Une page est terminée quand un camarade peut changer un filtre, lire le graphique et répondre seul à ces questions : qui est représenté, en quelle année, dans quelle unité, sur combien de réponses ?
+
+## Maquette
+
+**Tableau de bord principal** (`app.py`)
+
+```
++---------------------+--------------------------------------------------------------+
+| Menu Streamlit      | Avec l'expérience, la rémunération médiane passe             |
+|                     | de 32 500 € à 75 000 €                                       |
+|  Tableau de bord    |                                                              |
+|  Métiers            | [ Répondants : 453 ] [ Médiane : 54 000 € ] [ Moitié         |
+|  Expérience         |                                    centrale : 42 000 à 73 000 € ] |
+|  Entreprises        |                                                              |
+|  Télétravail        |  Rémunération médiane par tranche d'expérience               |
+|  Dispersion         |  |   ██  ██  ██  ██  ██                                       |
+|                     |  |   0-2 3-5 6-10 11-20 21+                                  |
+|                     |  Salariés en France · enquête Stack Overflow 2026 · n = ...  |
+|                     |                                                              |
+|                     |  Les répondants sont des volontaires ...                     |
++---------------------+--------------------------------------------------------------+
+```
+
+**Page d'un axe** (`pages/`), même organisation pour les cinq axes
+
+```
++---------------------+--------------------------------------------------------------+
+| Menu Streamlit      | Titre de l'axe : la question de la DRH                       |
+|                     |                                                              |
+| Filtres             |  Graphique de l'axe                                          |
+|  Famille de métiers |                                                              |
+|  [ ......... v ]    |                                                              |
+|  Années d'expérience|  Salariés en France · enquête Stack Overflow 2026 · n = ...  |
+|  [ 0 ======== 42 ]  |                                                              |
+|                     |  Phrase de lecture du graphique                              |
++---------------------+--------------------------------------------------------------+
+```
+
+Les filtres choisis sont gardés quand on passe d'une page à l'autre.
