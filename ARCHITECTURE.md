@@ -32,7 +32,7 @@ L'analyse est séparée de l'interface : les fichiers de `src/` n'importent jama
 | Fonctionnalité | Fichiers | Fonctions |
 | --- | --- | --- |
 | Télécharger les données | `get_data.py`, `src/donnees.py` | `telecharger_donnees()` |
-| Charger les réponses utiles | `src/donnees.py` | `charger_reponses()` |
+| Charger les réponses utiles (et les télécharger si `data/` est vide) | `src/donnees.py` | `charger_reponses()` |
 | Définir la population et regrouper les réponses | `src/donnees.py` | `selectionner_population(reponses)` |
 | Filtrer selon le profil choisi | `src/commun.py` | `filtrer_profil(population, familles, experience)` |
 | Résumer les rémunérations d'un groupe | `src/commun.py` | `resumer_salaires(population)`, `mediane_par_tranche(population)` |
@@ -51,7 +51,7 @@ L'analyse est séparée de l'interface : les fichiers de `src/` n'importent jama
 ```
 data/survey_results_public.csv          30 903 réponses, 212 colonnes
         │
-        │  charger_reponses()            garde les 8 colonnes utiles
+        │  charger_reponses()            télécharge les données si elles manquent, garde les 8 colonnes utiles
         ▼
 toutes les réponses (8 colonnes)
         │
