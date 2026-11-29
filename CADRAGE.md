@@ -29,11 +29,11 @@ Le tableau de bord principal montre :
 
 | Axe | Responsable | Branche | Question de la DRH | Filtres | Vue |
 | --- | --- | --- | --- | --- | --- |
-| Métiers | Marcin 1 | `axe-metiers` | Quels métiers sont les mieux rémunérés, à expérience comparable ? | Années d'expérience, familles de métiers | Barres horizontales : rémunération médiane par famille de métiers |
-| Expérience | Marcin 2 | `axe-experience` | Comment la rémunération évolue-t-elle avec l'expérience dans un métier ? | Famille de métiers | Médiane et moitié centrale des rémunérations par tranche d'expérience |
-| Entreprises | Marcin 3 | `axe-entreprises` | Les petites entreprises paient-elles moins pour un même profil ? | Famille de métiers, années d'expérience | Barres : rémunération médiane par taille d'entreprise, avec l'effectif de chaque groupe |
-| Télétravail | Marcin 4 | `axe-teletravail` | La rémunération déclarée change-t-elle selon le mode de travail ? | Famille de métiers, années d'expérience | Barres : rémunération médiane par mode de travail, et une phrase qui décrit l'écart observé sans lui donner de cause |
-| Dispersion | Marcin 5 | `axe-dispersion` | Entre quels montants se situent la plupart des salariés d'un profil ? | Famille de métiers, années d'expérience | Histogramme des rémunérations et quartiles (25 %, médiane, 75 %) |
+| Métiers | Adrien | `axe-metiers` | Quels métiers sont les mieux rémunérés, à expérience comparable ? | Années d'expérience, familles de métiers | Barres horizontales : rémunération médiane par famille de métiers |
+| Expérience | Marcin | `axe-experience` | Comment la rémunération évolue-t-elle avec l'expérience dans un métier ? | Famille de métiers | Médiane et moitié centrale des rémunérations par tranche d'expérience |
+| Entreprises | Léo | `axe-entreprises` | Les petites entreprises paient-elles moins pour un même profil ? | Famille de métiers, années d'expérience | Barres : rémunération médiane par taille d'entreprise, avec l'effectif de chaque groupe |
+| Télétravail | Edis | `axe-teletravail` | La rémunération déclarée change-t-elle selon le mode de travail ? | Famille de métiers, années d'expérience | Barres : rémunération médiane par mode de travail, et une phrase qui décrit l'écart observé sans lui donner de cause |
+| Dispersion | Jules | `axe-dispersion` | Entre quels montants se situent la plupart des salariés d'un profil ? | Famille de métiers, années d'expérience | Histogramme des rémunérations et quartiles (25 %, médiane, 75 %) |
 
 ## Les regroupements
 
