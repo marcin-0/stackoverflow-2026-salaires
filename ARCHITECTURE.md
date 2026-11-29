@@ -6,11 +6,11 @@
 stackoverflow-2026-salaires/
 ├── Tableau_de_bord.py      tableau de bord principal (page d'accueil)
 ├── pages/
-│   ├── 1_Métiers.py        axe métiers       (Marcin 1)
-│   ├── 2_Expérience.py     axe expérience    (Marcin 2)
-│   ├── 3_Entreprises.py    axe entreprises   (Marcin 3)
-│   ├── 4_Télétravail.py    axe télétravail   (Marcin 4)
-│   └── 5_Dispersion.py     axe dispersion    (Marcin 5)
+│   ├── 1_Métiers.py        axe métiers       (Adrien)
+│   ├── 2_Expérience.py     axe expérience    (Marcin)
+│   ├── 3_Entreprises.py    axe entreprises   (Léo)
+│   ├── 4_Télétravail.py    axe télétravail   (Edis)
+│   └── 5_Dispersion.py     axe dispersion    (Jules)
 ├── interface.py            fonctions Streamlit partagées par toutes les pages
 ├── src/                    l'analyse, sans Streamlit
 │   ├── donnees.py          téléchargement, chargement, population
