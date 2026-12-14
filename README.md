@@ -1,5 +1,7 @@
 # Salaires des développeurs en France : enquête Stack Overflow 2026
 
+Application en ligne : https://salaires-developpeurs-france-ece.streamlit.app/
+
 Projet final du module Data Visualisation (ECE). Application d'analyse Streamlit construite en groupe de cinq sur l'enquête Stack Overflow 2026, thème **salaires**.
 
 ## Lancer l'application
